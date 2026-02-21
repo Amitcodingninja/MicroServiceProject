@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>JPA Relationship Notes — Hinglish</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --p: #6366f1;
+            --pbg: #eef2ff;
+            --s: #10b981;
+            --sbg: #ecfdf5;
+            --w: #f59e0b;
+            --wbg: #fffbeb;
+            --d: #ef4444;
+            --dbg: #fef2f2;
+            --i: #3b82f6;
+            --ibg: #eff6ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background: #fff;
+            line-height: 1.75;
+            padding: 40px;
+            max-width: 880px;
+            margin: 0 auto
+        }
+
+        .hdr {
+            text-align: center;
+            padding: 36px 24px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+            border-radius: 16px;
+            color: #fff;
+            margin-bottom: 36px
+        }
+
+        .hdr h1 {
+            font-size: 1.8rem;
+            font-weight: 800
+        }
+
+        .hdr p {
+            opacity: .9;
+            margin-top: 6px
+        }
+
+        .hdr .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, .2);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: .8rem;
+            margin-top: 10px
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--p);
+            border-bottom: 3px solid var(--p);
+            padding-bottom: 6px;
+            margin: 36px 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        h2 .n {
+            background: var(--p);
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .85rem;
+            flex-shrink: 0
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 20px 0 10px;
+            color: #334155
+        }
+
+        h4 {
+            font-size: .95rem;
+            font-weight: 600;
+            margin: 14px 0 6px;
+            color: #475569
+        }
+
+        p,
+        li {
+            font-size: .92rem
+        }
+
+        ul,
+        ol {
+            padding-left: 22px;
+            margin-bottom: 10px
+        }
+
+        li {
+            margin-bottom: 5px
+        }
+
+        pre {
+            background: #1e1e2e;
+            color: #cdd6f4;
+            border-radius: 10px;
+            padding: 18px 22px;
+            overflow-x: auto;
+            margin: 14px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .82rem;
+            line-height: 1.6;
+            border: 1px solid #313244
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .82rem
+        }
+
+        p code,
+        li code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #7c3aed;
+            font-size: .8rem
+        }
+
+        .k {
+            color: #cba6f7
+        }
+
+        .a {
+            color: #f9e2af
+        }
+
+        .s {
+            color: #a6e3a1
+        }
+
+        .t {
+            color: #89b4fa
+        }
+
+        .c {
+            color: #6c7086;
+            font-style: italic
+        }
+
+        .f {
+            color: #f38ba8
+        }
+
+        .box {
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 14px 0;
+            border-left: 4px solid
+        }
+
+        .box-i {
+            background: var(--ibg);
+            border-color: var(--i)
+        }
+
+        .box-i b {
+            color: var(--i)
+        }
+
+        .box-w {
+            background: var(--wbg);
+            border-color: var(--w)
+        }
+
+        .box-w b {
+            color: #b45309
+        }
+
+        .box-s {
+            background: var(--sbg);
+            border-color: var(--s)
+        }
+
+        .box-s b {
+            color: #059669
+        }
+
+        .box-d {
+            background: var(--dbg);
+            border-color: var(--d)
+        }
+
+        .box-d b {
+            color: var(--d)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: .85rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden
+        }
+
+        th {
+            background: var(--p);
+            color: #fff;
+            padding: 9px 12px;
+            text-align: left;
+            font-weight: 600
+        }
+
+        td {
+            padding: 9px 12px;
+            border-bottom: 1px solid #e2e8f0
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc
+        }
+
+        .dia {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .82rem;
+            line-height: 1.8;
+            color: #475569
+        }
+
+        .hl {
+            background: linear-gradient(120deg, #fef9c3, #fef08a);
+            padding: 1px 4px;
+            border-radius: 2px
+        }
+
+        .cmp {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 14px 0
+        }
+
+        .cmp>div {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px
+        }
+
+        .cmp h4 {
+            margin-top: 0;
+            color: var(--p)
+        }
+
+        .footer {
+            text-align: center;
+            padding: 18px;
+            margin-top: 36px;
+            border-top: 2px solid #e2e8f0;
+            color: #64748b;
+            font-size: .83rem
+        }
+
+        @media print {
+            body {
+                padding: 20px
+            }
+
+            .hdr {
+                break-after: avoid
+            }
+
+            pre {
+                white-space: pre-wrap
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hdr">
+        <h1>📘 JPA / Hibernate Relationship Annotations</h1>
+        <p>@ManyToMany & @OneToMany — Complete Deep Dive (Hinglish)</p>
+        <div class="badge">ShopZone User Service — Spring Boot Notes</div>
+    </div>
+
+    <!-- ===== 1. @ManyToMany ===== -->
+    <h2><span class="n">1</span> @ManyToMany — Kya Hai?</h2>
+    <p><code>@ManyToMany</code> ka matlab hai — <strong>Table A ke bahut saare records, Table B ke bahut saare records
+            se related ho sakte hain</strong>, aur vice versa.</p>
+    <div class="box box-i"><b>💡 Example:</b> Ek <strong>User</strong> ke paas multiple <strong>Roles</strong> ho sakte
+        hain (ADMIN, USER), aur ek <strong>Role</strong> multiple Users ko assign ho sakta hai. Yeh Many-to-Many hai.
+    </div>
+
+    <h3>Tumhara Code:</h3>
+    <pre><span class="a">@ManyToMany</span>(fetch = <span class="t">FetchType</span>.<span class="f">EAGER</span>, cascade = {<span class="t">CascadeType</span>.<span class="f">PERSIST</span>, <span class="t">CascadeType</span>.<span class="f">MERGE</span>})
+<span class="a">@JoinTable</span>(
+    name = <span class="s">"user_roles"</span>,
+    joinColumns = <span class="a">@JoinColumn</span>(name = <span class="s">"user_id"</span>, referencedColumnName = <span class="s">"id"</span>),
+    inverseJoinColumns = <span class="a">@JoinColumn</span>(name = <span class="s">"role_id"</span>, referencedColumnName = <span class="s">"id"</span>)
+)
+<span class="a">@Builder.Default</span>
+<span class="k">private</span> <span class="t">Set</span>&lt;<span class="t">Role</span>&gt; roles = <span class="k">new</span> <span class="t">HashSet</span>&lt;&gt;();</pre>
+
+    <h3>Set kyun use kiya, List kyun nahi?</h3>
+    <ul>
+        <li><code>Set</code> se <strong>duplicate roles nahi aayenge</strong> ek hi user ke liye.</li>
+        <li>Hibernate <code>Set</code> ko ManyToMany mein efficiently handle karta hai — <code>List</code> se Hibernate
+            poore join table ko DELETE karke RE-INSERT karta hai har update pe! 🥲</li>
+        <li><strong>Yaad rakho:</strong> <code>@ManyToMany</code> ke saath hamesha <code>Set</code> use karo.</li>
+    </ul>
+
+    <!-- ===== 2. @JoinTable ===== -->
+    <h2><span class="n">2</span> @JoinTable — Junction Table Kya Hai?</h2>
+    <p>Relational Database mein <strong>directly Many-to-Many represent nahi hota</strong>. Ek <strong>teesri table
+            (junction table)</strong> chahiye jo dono tables ke foreign keys rakhti hai.</p>
+
+    <div class="dia">
+        🧑 <strong>users</strong> ──── 1:N ──── 🔗 <strong>user_roles</strong> ──── N:1 ──── 🛡️
+        <strong>roles</strong><br><br>
+        users.id ◄──── user_roles.user_id<br>
+        roles.id ◄──── user_roles.role_id
+    </div>
+
+    <table>
+        <tr>
+            <th>Attribute</th>
+            <th>Value</th>
+            <th>Matlab (Meaning)</th>
+        </tr>
+        <tr>
+            <td><code>name</code></td>
+            <td><code>"user_roles"</code></td>
+            <td>Database mein junction table ka naam</td>
+        </tr>
+        <tr>
+            <td><code>joinColumns</code></td>
+            <td><code>@JoinColumn(name="user_id")</code></td>
+            <td>Junction table mein FK jo <strong>User</strong> (current entity) ko point kare</td>
+        </tr>
+        <tr>
+            <td><code>inverseJoinColumns</code></td>
+            <td><code>@JoinColumn(name="role_id")</code></td>
+            <td>Junction table mein FK jo <strong>Role</strong> (doosri entity) ko point kare</td>
+        </tr>
+    </table>
+
+    <div class="box box-s"><b>✅ Yaad Rakho:</b> <code>joinColumns</code> = Current entity (jis par annotation likha hai
+        → User). <code>inverseJoinColumns</code> = Doosri/target entity (Role).</div>
+
+    <h3>Generated SQL:</h3>
+    <pre><span class="k">CREATE TABLE</span> user_roles (
+    user_id  <span class="t">BIGINT NOT NULL</span>,
+    role_id  <span class="t">BIGINT NOT NULL</span>,
+    <span class="k">PRIMARY KEY</span> (user_id, role_id),
+    <span class="k">FOREIGN KEY</span> (user_id) <span class="k">REFERENCES</span> users(id),
+    <span class="k">FOREIGN KEY</span> (role_id) <span class="k">REFERENCES</span> roles(id)
+);</pre>
+
+    <!-- ===== 3. FetchType ===== -->
+    <h2><span class="n">3</span> FetchType — EAGER vs LAZY</h2>
+    <p>FetchType decide karta hai ki related data <strong>kab</strong> load hoga database se.</p>
+
+    <div class="cmp">
+        <div>
+            <h4>⚡ EAGER</h4>
+            <ul>
+                <li>Related data <strong>turant load</strong> hota hai parent ke saath</li>
+                <li>Data hamesha available rehta hai</li>
+                <li>Jab hamesha data chahiye tab use karo</li>
+                <li><strong>Tumhare roles mein EAGER hai</strong></li>
+            </ul>
+        </div>
+        <div>
+            <h4>🐢 LAZY</h4>
+            <ul>
+                <li>Related data <strong>pehli baar access karne par</strong> load hota hai</li>
+                <li>Initial query faster hoti hai</li>
+                <li>Active Hibernate session chahiye</li>
+                <li><code>LazyInitializationException</code> aa sakta hai</li>
+            </ul>
+        </div>
+    </div>
+
+    <table>
+        <tr>
+            <th>Annotation</th>
+            <th>Default FetchType</th>
+        </tr>
+        <tr>
+            <td><code>@ManyToOne</code></td>
+            <td><span class="hl">EAGER</span></td>
+        </tr>
+        <tr>
+            <td><code>@OneToOne</code></td>
+            <td><span class="hl">EAGER</span></td>
+        </tr>
+        <tr>
+            <td><code>@OneToMany</code></td>
+            <td><span class="hl">LAZY</span></td>
+        </tr>
+        <tr>
+            <td><code>@ManyToMany</code></td>
+            <td><span class="hl">LAZY</span></td>
+        </tr>
+    </table>
+
+    <div class="box box-w"><b>⚠️ Roles mein EAGER kyun?</b> Spring Security mein User load karte waqt hamesha roles
+        chahiye hote hain (authentication/authorization ke liye). Isliye EAGER lagaya hai. Lekin dhyan raho — bade
+        collections pe EAGER se <strong>N+1 query problem</strong> aa sakta hai.</div>
+
+    <!-- ===== 4. CascadeType ===== -->
+    <h2><span class="n">4</span> CascadeType — Cascading Kya Hai?</h2>
+    <p>Cascade ka matlab: <strong>"Jab main parent entity pe kuch karunga, toh wahi cheez child entities pe bhi
+            automatically ho jaaye."</strong></p>
+
+    <table>
+        <tr>
+            <th>CascadeType</th>
+            <th>Kya Karta Hai</th>
+            <th>Kab Use Kare</th>
+        </tr>
+        <tr>
+            <td><code>PERSIST</code> ✅</td>
+            <td>User <strong>save</strong> karo → attached Roles bhi save ho jayein</td>
+            <td>Child auto-save hona chahiye</td>
+        </tr>
+        <tr>
+            <td><code>MERGE</code> ✅</td>
+            <td>User <strong>update</strong> karo → attached Roles bhi update ho jayein</td>
+            <td>Child auto-update hona chahiye</td>
+        </tr>
+        <tr>
+            <td><code>REMOVE</code> ❌</td>
+            <td>User <strong>delete</strong> karo → attached Roles bhi delete ho jayein</td>
+            <td>ManyToMany mein KABHI MAT USE KARO!</td>
+        </tr>
+        <tr>
+            <td><code>ALL</code></td>
+            <td>Saari cascades ek saath</td>
+            <td>Parent-child (OneToMany) ke liye</td>
+        </tr>
+    </table>
+
+    <div class="box box-d"><b>🚫 CascadeType.REMOVE + @ManyToMany = DANGER!</b> Agar User A aur User B dono ke paas
+        ADMIN role hai, aur tum User A ko delete karo with REMOVE cascade, toh ADMIN role bhi delete ho jayega — ab User
+        B ka role bhi chala gaya! 💀</div>
+
+    <h3>Tumhare Code mein: <code>{PERSIST, MERGE}</code></h3>
+    <pre><span class="c">// ✅ PERSIST — Naye roles auto-save</span>
+User user = <span class="k">new</span> User();
+Role admin = <span class="k">new</span> Role(<span class="s">"ADMIN"</span>);  <span class="c">// Naya, unsaved role</span>
+user.getRoles().add(admin);
+userRepository.save(user);  <span class="c">// Dono save! 🎉</span>
+
+<span class="c">// ✅ MERGE — Roles auto-update</span>
+<span class="c">// ❌ REMOVE nahi hai — User delete karne se Roles safe rahenge</span></pre>
+
+    <!-- ===== 5. @OneToMany ===== -->
+    <h2><span class="n">5</span> @OneToMany — Kya Hai?</h2>
+    <p><code>@OneToMany</code> ka matlab: <strong>Ek record bahut saare records se related hai</strong>. Ek User ke
+        multiple Addresses ho sakte hain.</p>
+
+    <pre><span class="a">@OneToMany</span>(mappedBy = <span class="s">"user"</span>, cascade = <span class="t">CascadeType</span>.<span class="f">ALL</span>, orphanRemoval = <span class="k">true</span>)
+<span class="k">private</span> <span class="t">List</span>&lt;<span class="t">Address</span>&gt; addresses = <span class="k">new</span> <span class="t">ArrayList</span>&lt;&gt;();</pre>
+
+    <div class="dia">
+        🧑 <strong>users (Parent)</strong> ──── 1 : N ──── 📍 <strong>addresses (Child)</strong><br><br>
+        users.id ◄──── addresses.user_id (FK child table mein hai)<br>
+        Koi junction table nahi chahiye!
+    </div>
+
+    <table>
+        <tr>
+            <th>Attribute</th>
+            <th>Value</th>
+            <th>Matlab</th>
+        </tr>
+        <tr>
+            <td><code>mappedBy</code></td>
+            <td><code>"user"</code></td>
+            <td>Address entity mein <code>user</code> field FK ka owner hai. User <strong>inverse side</strong> hai.
+            </td>
+        </tr>
+        <tr>
+            <td><code>cascade</code></td>
+            <td><code>ALL</code></td>
+            <td>Saari operations (save, update, delete) User se Address pe cascade hongi</td>
+        </tr>
+        <tr>
+            <td><code>orphanRemoval</code></td>
+            <td><code>true</code></td>
+            <td>List se Address hatao → DB se bhi DELETE ho jayega</td>
+        </tr>
+    </table>
+
+    <h3>Address Entity (Doosri Side):</h3>
+    <pre><span class="a">@Entity</span>
+<span class="k">public class</span> <span class="t">Address</span> {
+    <span class="a">@Id @GeneratedValue</span>
+    <span class="k">private</span> <span class="t">Long</span> id;
+    <span class="k">private</span> <span class="t">String</span> street, city;
+
+    <span class="a">@ManyToOne</span>(fetch = <span class="t">FetchType</span>.<span class="f">LAZY</span>)
+    <span class="a">@JoinColumn</span>(name = <span class="s">"user_id"</span>)  <span class="c">// FK column addresses table mein</span>
+    <span class="k">private</span> <span class="t">User</span> user;            <span class="c">// ← mappedBy="user" isi ko refer karta hai</span>
+}</pre>
+
+    <!-- ===== 6. orphanRemoval vs REMOVE ===== -->
+    <h2><span class="n">6</span> orphanRemoval vs CascadeType.REMOVE</h2>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>CascadeType.REMOVE</th>
+            <th>orphanRemoval = true</th>
+        </tr>
+        <tr>
+            <td><strong>Kab trigger</strong></td>
+            <td>Parent entity <strong>delete</strong> hone par</td>
+            <td>Child <strong>list se remove</strong> hone par</td>
+        </tr>
+        <tr>
+            <td>Parent delete karo</td>
+            <td>✅ Children delete</td>
+            <td>✅ Children delete</td>
+        </tr>
+        <tr>
+            <td>Child list se hatao</td>
+            <td>❌ Child DB mein rehta hai (orphan!)</td>
+            <td>✅ Child DB se DELETE</td>
+        </tr>
+    </table>
+    <pre><span class="c">// orphanRemoval = true ke saath:</span>
+user.getAddresses().remove(0);  <span class="c">// List se hataya</span>
+userRepository.save(user);
+<span class="c">// ✅ DB se bhi DELETE ho gaya!</span>
+
+<span class="c">// orphanRemoval ke bina:</span>
+user.getAddresses().remove(0);
+<span class="c">// ❌ DB mein pada rehta hai with user_id = NULL (orphaned record!)</span></pre>
+
+    <div class="box box-w"><b>⚠️ Kab use kare:</b> <code>orphanRemoval = true</code> tab lagao jab child <strong>parent
+            ke bina exist nahi kar sakta</strong>. Address bina User ke bekar hai → orphanRemoval. Role bina specific
+        User ke bhi exist kar sakta hai → orphanRemoval MAT lagao.</div>
+
+    <!-- ===== 7. mappedBy — Owning vs Inverse ===== -->
+    <h2><span class="n">7</span> mappedBy — Owner Kaun Hai?</h2>
+    <p>Har bidirectional relationship ke do sides hote hain:</p>
+    <ul>
+        <li><strong>Owning Side</strong> — Jiske paas <strong>FK column</strong> hai. Yeh side relationship control
+            karta hai.</li>
+        <li><strong>Inverse Side</strong> — Jo <code>mappedBy</code> use karta hai. Yeh read-only hai.</li>
+    </ul>
+    <table>
+        <tr>
+            <th>Relationship</th>
+            <th>Owning Side</th>
+            <th>Inverse Side</th>
+        </tr>
+        <tr>
+            <td>OneToMany / ManyToOne</td>
+            <td><code>@ManyToOne</code> (FK waali side)</td>
+            <td><code>@OneToMany</code> (mappedBy)</td>
+        </tr>
+        <tr>
+            <td>ManyToMany</td>
+            <td>Jiske paas <code>@JoinTable</code> hai</td>
+            <td>Doosri side (mappedBy)</td>
+        </tr>
+    </table>
+
+    <div class="box box-d"><b>🚫 Sabse Badi Galti:</b> Sirf inverse side set karna!
+        <pre style="background:var(--dbg);color:#991b1b;border-color:#fca5a5"><span class="c">// ❌ GALAT — sirf inverse side set kiya</span>
+user.getAddresses().add(address);
+<span class="c">// FK (user_id) set NAHI hoga!</span>
+
+<span class="c">// ✅ SAHI — owning side bhi set karo</span>
+address.setUser(user);          <span class="c">// ← Yeh zaroori hai!</span>
+user.getAddresses().add(address);</pre>
+    </div>
+
+    <h3>Helper Method (Best Practice):</h3>
+    <pre><span class="c">// User entity mein add karo:</span>
+<span class="k">public void</span> addAddress(<span class="t">Address</span> address) {
+    addresses.add(address);
+    address.setUser(<span class="k">this</span>);  <span class="c">// ← Dono sides sync!</span>
+}
+<span class="k">public void</span> removeAddress(<span class="t">Address</span> address) {
+    addresses.remove(address);
+    address.setUser(<span class="k">null</span>);
+}</pre>
+
+    <!-- ===== 8. @Builder.Default ===== -->
+    <h2><span class="n">8</span> @Builder.Default — Kyun Zaroori Hai?</h2>
+    <p>Lombok ka <code>@Builder</code> field-level initializations ko <strong>ignore karta hai</strong>!</p>
+    <pre><span class="c">// ❌ @Builder.Default ke BINA:</span>
+User user = User.builder().firstName(<span class="s">"John"</span>).build();
+user.getRoles();  <span class="c">// NULL aayega! HashSet nahi! 💀</span>
+
+<span class="c">// ✅ @Builder.Default ke SAATH:</span>
+user.getRoles();  <span class="c">// Empty HashSet aayega ✅</span>
+user.getRoles().add(<span class="k">new</span> Role());  <span class="c">// No NullPointerException ✅</span></pre>
+    <div class="box box-w"><b>⚠️ Note:</b> Tumhare <code>addresses</code> field pe <code>@Builder.Default</code> NAHI
+        hai. Builder se User banao toh addresses <strong>null</strong> hoga, empty list nahi. Isko bhi add karo!</div>
+
+    <!-- ===== 9. Interview Questions ===== -->
+    <h2><span class="n">9</span> Interview Questions 🎯</h2>
+    <h4>Q1: @ManyToMany ke saath CascadeType.ALL use karein toh kya hoga?</h4>
+    <p><strong>A:</strong> Khatarnak! Ek User delete karne se shared Roles bhi delete ho jayenge — doosre users ka data
+        barbaad. Sirf PERSIST + MERGE use karo.</p>
+    <h4>Q2: orphanRemoval aur CascadeType.REMOVE mein kya fark hai?</h4>
+    <p><strong>A:</strong> REMOVE → parent delete hone par children delete. orphanRemoval → child ko parent ki list se
+        hatane par bhi delete (parent alive rehte hue bhi).</p>
+    <h4>Q3: N+1 Select Problem kya hai?</h4>
+    <p><strong>A:</strong> 100 Users load karo with EAGER roles → 1 query users ke liye + 100 queries roles ke liye =
+        101 queries! Fix: <code>JOIN FETCH</code>, <code>@EntityGraph</code>, ya <code>@BatchSize</code>.</p>
+    <h4>Q4: mappedBy kya karta hai?</h4>
+    <p><strong>A:</strong> Yeh batata hai ki <strong>relationship ka owner yeh side NAHI hai</strong>. Specified field
+        waali entity owner hai aur FK control karti hai.</p>
+    <h4>Q5: Multiple EAGER collections ka problem?</h4>
+    <p><strong>A:</strong> Cartesian Product! roles × addresses = bahut saari duplicate rows.
+        <code>MultipleBagFetchException</code> bhi aa sakta hai. Fix: <code>Set</code> use karo ya ek ko LAZY rakho.</p>
+
+    <!-- ===== 10. Cheat Sheet ===== -->
+    <h2><span class="n">10</span> Quick Cheat Sheet 📋</h2>
+    <div class="box box-s"><b>✅ Best Practices:</b>
+        <ul>
+            <li><code>@ManyToMany</code> → <code>Set</code> use karo, sirf PERSIST + MERGE cascade</li>
+            <li><code>@OneToMany</code> → <code>List</code> OK hai, <code>CascadeType.ALL</code> +
+                <code>orphanRemoval</code></li>
+            <li>Hamesha dono sides sync karo (helper methods)</li>
+            <li>Collections pe <code>@Builder.Default</code> lagao</li>
+            <li>LAZY prefer karo jab tak zaroori na ho</li>
+            <li>Set waali entities mein <code>equals()</code> aur <code>hashCode()</code> override karo</li>
+        </ul>
+    </div>
+    <div class="box box-d"><b>🚫 Common Galtiyan:</b>
+        <ul>
+            <li>ManyToMany + REMOVE/ALL = shared data delete! 💀</li>
+            <li>ManyToMany + List = DELETE ALL + RE-INSERT har update pe!</li>
+            <li>@Builder.Default bhool gaye = NullPointerException!</li>
+            <li>Sirf inverse side set kiya = DB mein persist nahi hoga!</li>
+            <li>Multiple EAGER bags = MultipleBagFetchException!</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p><strong>📘 ShopZone — JPA Relationship Annotations Notes (Hinglish)</strong></p>
+        <p>Topic: @ManyToMany & @OneToMany | Date: 22 February 2026</p>
+        <p style="margin-top:6px;font-size:.78rem">💡 Tip: <kbd>Ctrl + P</kbd> → "Save as PDF" karke PDF bana lo</p>
+    </div>
+</body>
+
+</html>
